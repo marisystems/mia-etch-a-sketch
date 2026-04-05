@@ -5,7 +5,6 @@ to the parent.
 
 1.1 Find a way to make it squared
 
-
 2. Those divs are by default at opacity 0%
 
 3. make an Event listener for when you hover those divs
@@ -87,7 +86,5 @@ let buttonContainer = document.querySelector(".button-container");
 
 buttonContainer.addEventListener("click", resizeCanvas)
 reset.addEventListener("click", resetCanvas);
-
-
 drawPixel(canvas);
 

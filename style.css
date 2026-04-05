@@ -20,7 +20,7 @@ p {
     display: flex;
     flex-direction: column;
     flex: 1;
-    background-color: rgb(23, 24, 53);
+    background-color: rgb(31, 32, 59);
     justify-content: flex-start;
     align-items: center;
     padding: 0px 50px;
