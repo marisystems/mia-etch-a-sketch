@@ -33,12 +33,19 @@ function drawPixel(parent) {
 
     parent.addEventListener("mouseover", e => {
         let target = e.target;
-        console.log(target)
-        
+        console.log(e)
+    
         if (target.classList.value === "pixel-hidden") {
-            target.classList.remove("pixel-hidden");
-            target.classList.add("pixel");
+            if (e.buttons === 1) {
+                target.classList.remove("pixel-hidden");
+                target.classList.add("pixel");
+            }
         }
+
+    })
+
+    parent.addEventListener("dragstart", e => {
+        e.preventDefault();
     })
 }
 
@@ -82,7 +89,6 @@ function resizeCanvas(element) {
 let canvas = document.querySelector(".canvas");
 let reset = document.querySelector(".reset");
 let buttonContainer = document.querySelector(".button-container");
-
 
 buttonContainer.addEventListener("click", resizeCanvas)
 reset.addEventListener("click", resetCanvas);
