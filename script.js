@@ -12,35 +12,34 @@ and then make them opacity 100%
 
 */
 
-function createSquaredDivs(num, parent) {
+let GRID_SIZE;
 
-    for (let i = 0; i < num; i++ ) {
+const sleep = (delay) => new Promise((resolve) => setTimeout(resolve, delay))
 
-        let row = document.createElement("div")
-        row.classList.add("row");
-
-        for (let j = 0; j < num; j++) {
-            let pixel = document.createElement("div");
-            pixel.classList.add("pixel-hidden");
-            row.appendChild(pixel);
+function createGrid(n, parent) {    
+    for (let row = 0; row < n; row++) {
+		for(let column = 0; column < n; column++) {
+            let div1 = document.createElement("div");
+			div1.classList.add("grid");
+			div1.style.background = "white";
+			div1.style.width = `${400/n}px`;
+			div1.style.height = `${400/n}px`;
+			parent.appendChild(div1)
         }
-        parent.appendChild(row)
-    }
+	}
+    GRID_SIZE = n
 }
 
 function drawPixel(parent) {
     parent.addEventListener("mouseover", e => {
         let target = e.target;
-        //console.log(e)
     
-        if (target.classList.value === "pixel-hidden") {            
+        if (target.classList.value === "grid") {            
             if (e.buttons === 1) {
-                target.classList.remove("pixel-hidden");
-                target.classList.add("pixel");}
-        } else {            
-            if (e.buttons === 2) {
-                target.classList.remove("pixel");
-                target.classList.add("pixel-hidden");}
+                target.style.background = "pink";
+            } else if (e.buttons === 2) {
+                target.style.background = "white";
+            }
         }
     })
 
@@ -53,20 +52,8 @@ function drawPixel(parent) {
     })
 }
 
-function resetCanvas() {
-    let pixels = document.querySelectorAll(".pixel");
-    pixels.forEach( e => {
-        e.classList.remove("pixel");
-        e.classList.add("pixel-hidden");
-    })
-
-}
-
-function clearCanvas() {
-    let rows = document.querySelectorAll(".row");
-    rows.forEach(e => {
-        e.remove()
-    })
+function clearCanvas(parent) {
+    parent.innerHTML = "";
 }
 
 function resizeCanvas(element) {
@@ -94,7 +81,39 @@ let canvas = document.querySelector(".canvas");
 let reset = document.querySelector(".reset");
 let buttonContainer = document.querySelector(".button-container");
 
-buttonContainer.addEventListener("click", resizeCanvas)
-reset.addEventListener("click", resetCanvas);
+buttonContainer.addEventListener("click", e => {
+    let target = e.target;
+
+    switch (target.classList.value) {
+        case "16x16":
+            clearCanvas(canvas)
+            createGrid(16, canvas)
+        break;
+
+        case "32x32":
+            clearCanvas(canvas)
+            createGrid(32, canvas)
+        break;
+
+        case "64x64":
+            clearCanvas(canvas)
+            createGrid(64, canvas)
+        break;
+
+        case "128x128":
+            clearCanvas(canvas)
+            createGrid(128, canvas)
+        break;
+    }
+
+})
+reset.addEventListener("click", e => {
+    canvas.innerHTML = "";
+    createGrid(GRID_SIZE, canvas);
+});
 drawPixel(canvas);
+
+createGrid(32, canvas);
+console.log(GRID_SIZE)
+
 
