@@ -1,4 +1,5 @@
 let GRID_SIZE;
+let COLOR = "black";
 
 /* Optional sleep function for testing */
 const sleep = (delay) => new Promise((resolve) => setTimeout(resolve, delay))
@@ -23,7 +24,7 @@ function drawPixel(parent) {
     
         if (target.classList.value === "grid") {            
             if (e.buttons === 1) {
-                target.style.background = "pink";
+                target.style.background = COLOR;
             } else if (e.buttons === 2) {
                 target.style.background = "white";
             }
@@ -68,6 +69,7 @@ let canvas = document.querySelector(".canvas");
 let reset = document.querySelector(".reset");
 let buttonContainer = document.querySelector(".button-container");
 
+// Resize canvas
 buttonContainer.addEventListener("click", e => {
     let target = e.target;
 
@@ -95,11 +97,22 @@ buttonContainer.addEventListener("click", e => {
 
 })
 
+// Reset Canvas
 reset.addEventListener("click", e => {
     canvas.innerHTML = "";
     createGrid(GRID_SIZE, canvas);
 });
-drawPixel(canvas);
-createGrid(32, canvas);
 
+// Draw pixel
+drawPixel(canvas);
+
+// Create grid on page start
+createGrid(16, canvas)
+
+// Change color
+let colors = document.querySelector(".colors")
+colors.addEventListener("click", e=> {
+    let id = e.target.id;
+    COLOR  = id;
+}) 
 

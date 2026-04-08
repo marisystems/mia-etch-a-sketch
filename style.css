@@ -50,8 +50,6 @@ p {
     width: var(--width);
     padding: 20px var(--padding);
     height: 230px;
-    background-color: rgb(55, 47, 73);
-    border-radius: 10px;
     display: flex;
     flex-direction: column;
     gap: 10px;
