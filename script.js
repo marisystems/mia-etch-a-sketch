@@ -29,22 +29,26 @@ function createSquaredDivs(num, parent) {
 }
 
 function drawPixel(parent) {
-    let hiddenPixels = document.querySelectorAll(".pixel-hidden")
-
     parent.addEventListener("mouseover", e => {
         let target = e.target;
-        console.log(e)
+        //console.log(e)
     
-        if (target.classList.value === "pixel-hidden") {
+        if (target.classList.value === "pixel-hidden") {            
             if (e.buttons === 1) {
                 target.classList.remove("pixel-hidden");
-                target.classList.add("pixel");
-            }
+                target.classList.add("pixel");}
+        } else {            
+            if (e.buttons === 2) {
+                target.classList.remove("pixel");
+                target.classList.add("pixel-hidden");}
         }
-
     })
 
     parent.addEventListener("dragstart", e => {
+        e.preventDefault();
+    })
+
+    parent.addEventListener("contextmenu", e => {
         e.preventDefault();
     })
 }
