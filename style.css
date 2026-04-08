@@ -1,3 +1,9 @@
+:root {
+    --gap: 15px;
+    --width: 50px;
+    --padding: 5px;
+}
+
 html, body {
     font-family: 'Courier New', Courier, monospace;
     box-sizing: border-box;
@@ -27,6 +33,63 @@ p {
     padding-bottom: 50px;
 
 }
+
+.separator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--gap);
+}
+
+.separator .canvas {
+    margin-left: calc(var(--width) + var(--gap) + var(--padding));
+}
+
+.separator .colors {
+
+    width: var(--width);
+    padding: 20px var(--padding);
+    height: 230px;
+    background-color: rgb(55, 47, 73);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.colors div {
+    flex-shrink: 0;
+    flex-grow: 0;
+    width: 30px;
+    height:30px;
+}
+
+#black {
+    background-color: black;
+}
+
+#red {
+    background-color: red;
+}
+
+#yellow {
+    background-color: yellow;
+}
+
+#orange {
+    background-color: orange;
+}
+
+#green {
+    background-color: green;
+}
+
+#blue {
+    background-color: blue;
+}
+
 
 .button-container {
     display: flex;

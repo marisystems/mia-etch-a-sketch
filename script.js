@@ -1,19 +1,6 @@
-/*
-1. Create function that creates an arbitrary ammount
-of squared (1x1, 4x4, 16x16) divs and then appends it 
-to the parent.
-
-1.1 Find a way to make it squared
-
-2. Those divs are by default at opacity 0%
-
-3. make an Event listener for when you hover those divs
-and then make them opacity 100%
-
-*/
-
 let GRID_SIZE;
 
+/* Optional sleep function for testing */
 const sleep = (delay) => new Promise((resolve) => setTimeout(resolve, delay))
 
 function createGrid(n, parent) {    
@@ -107,13 +94,12 @@ buttonContainer.addEventListener("click", e => {
     }
 
 })
+
 reset.addEventListener("click", e => {
     canvas.innerHTML = "";
     createGrid(GRID_SIZE, canvas);
 });
 drawPixel(canvas);
-
 createGrid(32, canvas);
-console.log(GRID_SIZE)
 
 
